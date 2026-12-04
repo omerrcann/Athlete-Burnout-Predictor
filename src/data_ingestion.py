@@ -3,6 +3,9 @@ import sqlite3
 import ast
 import os
 import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def run_etl_pipeline(json_path, db_path, max_workouts=1000):
@@ -66,7 +69,8 @@ def run_etl_pipeline(json_path, db_path, max_workouts=1000):
                     print(
                         f"Durum: {islenen_antrenman_sayisi} antrenman işlendi... ({eklenen_telemetri_satiri} satır telemetri yazıldı)")
 
-            except Exception as e:
+            except (ValueError, SyntaxError, KeyError, TypeError):
+                # Bozuk veya eksik satırları atla
                 continue
 
 
@@ -82,8 +86,8 @@ def run_etl_pipeline(json_path, db_path, max_workouts=1000):
 
 
 if __name__ == "__main__":
-    JSON_DOSYASI = "../data/raw/endomondoHR_proper.json"
-    DB_DOSYASI = "../data/processed/burnout_model.db"
+    JSON_DOSYASI = ROOT / "data" / "raw" / "endomondoHR_proper.json"
+    DB_DOSYASI = ROOT / "data" / "processed" / "burnout_model.db"
 
 
     run_etl_pipeline(JSON_DOSYASI, DB_DOSYASI, max_workouts=1000)

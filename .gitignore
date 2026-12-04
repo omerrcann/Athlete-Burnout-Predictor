@@ -3,4 +3,8 @@ data/processed/
 
 .idea/
 __pycache__/
+*.pyc
 venv/
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/

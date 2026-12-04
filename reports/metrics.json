@@ -1,0 +1,77 @@
+{
+  "veri": {
+    "antrenman": 231,
+    "sporcu": 13,
+    "satir": 83513,
+    "pozitif_orani": 0.0174
+  },
+  "sonuclar": {
+    "antrenman": {
+      "Kural: sadece anlık hız oranı": {
+        "PR_AUC": 0.0715,
+        "PR_AUC_fold_std": 0.0242,
+        "ROC_AUC": 0.6351
+      },
+      "Dummy (hep pozitif oranı)": {
+        "PR_AUC": 0.0149,
+        "PR_AUC_fold_std": 0.0042,
+        "ROC_AUC": 0.4312
+      },
+      "Logistic Regression": {
+        "PR_AUC": 0.0918,
+        "PR_AUC_fold_std": 0.0418,
+        "ROC_AUC": 0.7511
+      },
+      "Random Forest": {
+        "PR_AUC": 0.1688,
+        "PR_AUC_fold_std": 0.1065,
+        "ROC_AUC": 0.8134
+      },
+      "HistGradientBoosting": {
+        "PR_AUC": 0.1287,
+        "PR_AUC_fold_std": 0.0926,
+        "ROC_AUC": 0.753
+      }
+    },
+    "sporcu": {
+      "Kural: sadece anlık hız oranı": {
+        "PR_AUC": 0.0715,
+        "PR_AUC_fold_std": 0.0701,
+        "ROC_AUC": 0.6351
+      },
+      "Dummy (hep pozitif oranı)": {
+        "PR_AUC": 0.0128,
+        "PR_AUC_fold_std": 0.017,
+        "ROC_AUC": 0.2805
+      },
+      "Logistic Regression": {
+        "PR_AUC": 0.0724,
+        "PR_AUC_fold_std": 0.1474,
+        "ROC_AUC": 0.747
+      },
+      "Random Forest": {
+        "PR_AUC": 0.0865,
+        "PR_AUC_fold_std": 0.0488,
+        "ROC_AUC": 0.6682
+      },
+      "HistGradientBoosting": {
+        "PR_AUC": 0.037,
+        "PR_AUC_fold_std": 0.0309,
+        "ROC_AUC": 0.575
+      }
+    }
+  },
+  "en_iyi_model": "Random Forest",
+  "calisma_noktasi_precision>=0.5": {
+    "antrenman": {
+      "esik": 0.7557,
+      "precision": 0.5,
+      "recall": 0.078
+    },
+    "sporcu": {
+      "esik": 0.8322,
+      "precision": 0.5,
+      "recall": 0.029
+    }
+  }
+}
